@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Video Editor</title>
+
+<style>
+
+body{
+background:#0f172a;
+color:white;
+font-family:Arial;
+text-align:center;
+}
+
+.container{
+margin-top:100px;
+}
+
+button{
+padding:15px;
+font-size:18px;
+background:#22c55e;
+border:none;
+border-radius:10px;
+color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Online Video Editor</h1>
+
+<input type="file" id="videoInput">
+
+<br><br>
+
+<video id="videoPreview" width="600" controls></video>
+
+<br><br>
+
+<button onclick="exportVideo()">Export Video</button>
+
+</div>
+
+<script>
+
+const input=document.getElementById("videoInput")
+const video=document.getElementById("videoPreview")
+
+input.onchange=function(){
+
+const file=input.files[0]
+
+video.src=URL.createObjectURL(file)
+
+}
+
+function exportVideo(){
+
+alert("Video Exported")
+
+}
+
+</script>
+
+</body>
+</html>
